@@ -1,0 +1,76 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WarehouseApp.Views.Pages.WarehousesPage"
+             Background="#F5F6F8">
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="20">
+        <!-- Заголовок -->
+        <TextBlock Text="Склады и зоны хранения"
+                   FontFamily="Roboto"
+                   FontSize="20"
+                   Foreground="#1F1F1F"
+                   Margin="0 0 0 15"/>
+
+        <!-- Панель поиска и действий -->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Spacing="10" Margin="0 0 0 15">
+            <TextBox x:Name="tbSearchWarehouse" 
+                     Width="300"
+                     Watermark="Поиск по наименованию склада..."
+                     FontFamily="Roboto"
+                     FontSize="14"
+                     TextChanged="SearchWarehouse_TextChanged"/>
+
+            <Button Content="Добавить склад"
+                    Background="#2F80ED"
+                    Foreground="#FFFFFF"
+                    FontFamily="Roboto"
+                    FontSize="14"
+                    Padding="15 8"
+                    Click="AddWarehouse_Click"/>
+
+            <Button Content="Сбросить"
+                    Background="#FFFFFF"
+                    Foreground="#1F1F1F"
+                    BorderBrush="#CCCCCC"
+                    FontFamily="Roboto"
+                    FontSize="14"
+                    Padding="15 8"
+                    Click="ResetFilters_Click"/>
+        </StackPanel>
+
+       <DataGrid x:Name="dgWarehouses"
+              ItemsSource="{Binding Warehouses}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              FontFamily="Roboto"
+              FontSize="13"
+              RowHeight="35"
+              Background="#FFFFFF"
+              BorderBrush="#DDDDDD">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding WarehouseId}" Width="80"/>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="2*"/>
+                <DataGridTemplateColumn Header="Действия" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
+                                <Button Content="✎" 
+                                        Background="Transparent" 
+                                        Foreground="#2F80ED"
+                                        FontSize="16"
+                                        Click="EditWarehouse_Click"/>
+                                <Button Content="🗑" 
+                                        Background="Transparent" 
+                                        Foreground="#E74C3C"
+                                        FontSize="16"
+                                        Click="DeleteWarehouse_Click"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

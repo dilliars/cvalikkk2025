@@ -1,0 +1,7 @@
+C:\Users\User\source\repos\WarehouseApp\WarehouseApp\obj\Debug\net9.0\WarehouseApp.csproj.AssemblyReference.cache
+C:\Users\User\source\repos\WarehouseApp\WarehouseApp\obj\Debug\net9.0\Avalonia\Resources.Inputs.cache
+C:\Users\User\source\repos\WarehouseApp\WarehouseApp\obj\Debug\net9.0\Avalonia\resources
+C:\Users\User\source\repos\WarehouseApp\WarehouseApp\obj\Debug\net9.0\WarehouseApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\source\repos\WarehouseApp\WarehouseApp\obj\Debug\net9.0\WarehouseApp.AssemblyInfoInputs.cache
+C:\Users\User\source\repos\WarehouseApp\WarehouseApp\obj\Debug\net9.0\WarehouseApp.AssemblyInfo.cs
+C:\Users\User\source\repos\WarehouseApp\WarehouseApp\obj\Debug\net9.0\WarehouseApp.csproj.CoreCompileInputs.cache

@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="WarehouseApp.Views.Dialogs.ProductEditDialog"
+        Width="450" Height="380" WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <Grid RowDefinitions="Auto,*" Margin="15">
+        <StackPanel Grid.Row="1" Spacing="12">
+            <TextBlock Text="������������ *" Classes="label"/>
+            <TextBox Text="{Binding Name}" Watermark="������� ��������"/>
+
+            <TextBlock Text="��������� *" Classes="label"/>
+            <ComboBox ItemsSource="{Binding Categories}" 
+                      SelectedItem="{Binding SelectedCategory}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <TextBlock Text="������� *" Classes="label"/>
+            <TextBox Text="{Binding Article}"/>
+
+            <TextBlock Text="��. ��������� *" Classes="label"/>
+            <TextBox Text="{Binding Unit}" Watermark="��, ��, � � �.�."/>
+
+            <TextBlock Text="����������� �������"/>
+            <TextBox Text="{Binding MinStock, StringFormat={}{0:#}}"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 20 0 0">
+                <Button Content="������" Click="Cancel_Click" Margin="0 0 10 0"/>
+                <Button Content="���������" Click="Save_Click" Classes="accent"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WarehouseApp.Views.Dialogs.WarehouseEditDialog"
+        Title="{Binding IsNew, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Новый склад|Редактирование склада'}"
+        Width="450" Height="320" WindowStartupLocation="CenterOwner"
+        FontFamily="Roboto">
+
+    <Grid RowDefinitions="Auto,*" Margin="20" Background="#F5F6F8">
+        <StackPanel Grid.Row="1" Spacing="15">
+            <StackPanel>
+                <TextBlock Text="Наименование *" FontSize="14" Foreground="#1F1F1F"/>
+                <TextBox Text="{Binding Name}" Watermark="Введите название склада"/>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="Адрес *" FontSize="14" Foreground="#1F1F1F"/>
+                <TextBox Text="{Binding Address}" Watermark="Введите полный адрес"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 20 0 0">
+                <Button Content="Отмена" 
+                        Margin="0 0 10 0"
+                        Click="Cancel_Click"/>
+                <Button Content="Сохранить" 
+                        Background="#2F80ED"
+                        Foreground="#FFFFFF"
+                        Click="Save_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
